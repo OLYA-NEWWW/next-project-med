@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String    @id @default(uuid())
+  email       String    @unique
+  password    String
+  name        String?
+  role        Role      @default(PATIENT)
+  doctor      Doctor?   @relation(name: "UserToDoctor")
+  patient     Patient?  @relation(name: "UserToPatient")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  image       String?
+  phone       String?
+  bio         String?
+  dateOfBirth DateTime?
+}
+
+enum Role {
+  DOCTOR
+  PATIENT
+}
+
+model Doctor {
+  id           String        @id @default(uuid())
+  userId       String        @unique
+  user         User          @relation(name: "UserToDoctor", fields: [userId], references: [id])
+  specialty    String        @default("")
+  experience   Int           @default(0)
+  education    String        @default("")
+  description  String?
+  phone        String?       @default("")
+  dateOfBirth  DateTime?
+  bio          String?       @default("")
+  schedule     Schedule[]
+  appointments Appointment[] @relation(name: "DoctorAppointments")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Patient {
+  id           String        @id @default(uuid())
+  userId       String        @unique
+  user         User          @relation(name: "UserToPatient", fields: [userId], references: [id])
+  phone        String?
+  address      String?   
+  appointments Appointment[] @relation(name: "PatientAppointments")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Schedule {
+  id          String   @id @default(uuid())
+  doctorId    String
+  doctor      Doctor   @relation(fields: [doctorId], references: [id])
+  dayOfWeek   Int 
+  startHour   Int 
+  startMinute Int 
+  endHour     Int 
+  endMinute   Int 
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Appointment {
+  id        String   @id @default(cuid())
+  date      DateTime
+  time      String
+  comment   String?
+  status    String   @default("pending")
+  patientId String
+  doctorId  String
+  createdAt DateTime @default(now())
+
+  patient Patient @relation(name: "PatientAppointments", fields: [patientId], references: [id])
+  doctor  Doctor  @relation(name: "DoctorAppointments", fields: [doctorId], references: [id])
+}
