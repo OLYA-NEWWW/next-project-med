@@ -96,10 +96,10 @@ export default function ProfilePage() {
     return (
       <div className="flex justify-center items-center h-screen">
         <div className="space-y-4">
-          <Skeleton className="h-12 w-12 rounded-full mx-auto bg-blue-200" />
+          <Skeleton className="h-12 w-12 rounded-full mx-auto bg-purple-200" />
           <div className="space-y-2">
-            <Skeleton className="h-4 w-[250px] bg-blue-200" />
-            <Skeleton className="h-4 w-[200px] bg-blue-200" />
+            <Skeleton className="h-4 w-[250px] bg-purple-200" />
+            <Skeleton className="h-4 w-[200px] bg-purple-200" />
           </div>
         </div>
       </div>
@@ -112,15 +112,15 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <Card className="border-blue-200 bg-blue-50 shadow-sm">
-        <CardHeader className="flex flex-row justify-between items-center border-b border-blue-100 pb-4">
-          <CardTitle className="text-blue-800 text-2xl font-bold">
+      <Card className="border-purple-200 bg-purple-50 shadow-sm">
+        <CardHeader className="flex flex-row justify-between items-center border-b border-purple-100 pb-4">
+          <CardTitle className="text-purple-800 text-2xl font-bold">
             Привет, {formData.name || session?.user?.name}!
           </CardTitle>
           <Button 
             onClick={() => setEditMode(!editMode)}
             disabled={isLoading}
-            className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
+            className="bg-purple-600 hover:bg-purple-700 text-white shadow-sm"
           >
             {editMode ? 'Отмена' : 'Редактировать'}
           </Button>
@@ -128,80 +128,80 @@ export default function ProfilePage() {
 
         <CardContent className="pt-6 space-y-6">
           {error && (
-            <Alert variant="destructive" className="border-blue-300 bg-blue-100 text-blue-800">
+            <Alert variant="destructive" className="border-purple-300 bg-purple-100 text-purple-800">
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
 
           {editMode ? (
             <form onSubmit={handleSubmit} className="space-y-6">
-              <h2 className="text-xl font-semibold text-blue-800">Личные данные</h2>
+              <h2 className="text-xl font-semibold text-purple-800">Личные данные</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-blue-700 font-medium">Имя</Label>
+                  <Label htmlFor="name" className="text-purple-700 font-medium">Имя</Label>
                   <Input
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     required
                     disabled={isLoading}
-                    className="border-blue-300 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    className="border-purple-300 focus:ring-purple-500 focus:border-purple-500 bg-white"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-blue-700 font-medium">Email</Label>
+                  <Label htmlFor="email" className="text-purple-700 font-medium">Email</Label>
                   <Input
                     id="email"
                     type="email"
                     value={formData.email}
                     disabled
-                    className="border-blue-300 bg-blue-100"
+                    className="border-purple-300 bg-purple-100"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-blue-700 font-medium">Телефон</Label>
+                  <Label htmlFor="phone" className="text-purple-700 font-medium">Телефон</Label>
                   <Input
                     id="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
                     disabled={isLoading}
-                    className="border-blue-300 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    className="border-purple-300 focus:ring-purple-500 focus:border-purple-500 bg-white"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="dateOfBirth" className="text-blue-700 font-medium">Дата рождения</Label>
+                  <Label htmlFor="dateOfBirth" className="text-purple-700 font-medium">Дата рождения</Label>
                   <Input
                     id="dateOfBirth"
                     type="date"
                     value={formData.dateOfBirth}
                     onChange={(e) => setFormData({...formData, dateOfBirth: e.target.value})}
                     disabled={isLoading}
-                    className="border-blue-300 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                    className="border-purple-300 focus:ring-purple-500 focus:border-purple-500 bg-white"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="bio" className="text-blue-700 font-medium">О себе</Label>
+                <Label htmlFor="bio" className="text-purple-700 font-medium">О себе</Label>
                 <Textarea
                   id="bio"
                   value={formData.bio}
                   onChange={(e) => setFormData({...formData, bio: e.target.value})}
                   rows={4}
                   disabled={isLoading}
-                  className="border-blue-300 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                  className="border-purple-300 focus:ring-purple-500 focus:border-purple-500 bg-white"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="mt-4 bg-blue-600 hover:bg-blue-700 text-white shadow-sm w-full md:w-auto"
+                className="mt-4 bg-purple-600 hover:bg-purple-700 text-white shadow-sm w-full md:w-auto"
               >
                 {isLoading ? 'Сохранение...' : 'Сохранить изменения'}
               </Button>
@@ -209,34 +209,34 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <Avatar className="w-20 h-20 border-2 border-blue-300">
+                <Avatar className="w-20 h-20 border-2 border-purple-300">
                   {session?.user?.image ? (
                     <AvatarImage src={session.user.image} alt="Аватар" />
                   ) : null}
-                  <AvatarFallback className="text-2xl bg-blue-100 text-blue-600 font-medium">
+                  <AvatarFallback className="text-2xl bg-blue-100 text-purple-600 font-medium">
                     {formData.name?.charAt(0) || '👤'}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <h2 className="text-xl font-semibold text-blue-800">{formData.name || session?.user?.name}</h2>
-                  <p className="text-blue-600 capitalize font-medium">
+                  <h2 className="text-xl font-semibold text-purple-800">{formData.name || session?.user?.name}</h2>
+                  <p className="text-purple-600 capitalize font-medium">
                     {session?.user?.role === 'DOCTOR' ? 'Врач' : 'Пациент'}
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1 p-3 bg-blue-100 rounded-lg border border-blue-200">
-                  <Label className="text-blue-600 font-medium">Email</Label>
-                  <p className="text-blue-800 font-medium">{formData.email || session?.user?.email || 'Не указан'}</p>
+                <div className="space-y-1 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                  <Label className="text-purple-600 font-medium">Email</Label>
+                  <p className="text-purple-800 font-medium">{formData.email || session?.user?.email || 'Не указан'}</p>
                 </div>
-                <div className="space-y-1 p-3 bg-blue-100 rounded-lg border border-blue-200">
-                  <Label className="text-blue-600 font-medium">Телефон</Label>
-                  <p className="text-blue-800 font-medium">{formData.phone || session?.user?.phone || 'Не указан'}</p>
+                <div className="space-y-1 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                  <Label className="text-purple-600 font-medium">Телефон</Label>
+                  <p className="text-purple-800 font-medium">{formData.phone || session?.user?.phone || 'Не указан'}</p>
                 </div>
-                <div className="space-y-1 p-3 bg-blue-100 rounded-lg border border-blue-200">
-                  <Label className="text-blue-600 font-medium">Дата рождения</Label>
-                  <p className="text-blue-800 font-medium">
+                <div className="space-y-1 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                  <Label className="text-purple-600 font-medium">Дата рождения</Label>
+                  <p className="text-purple-800 font-medium">
                     {formData.dateOfBirth 
                       ? new Date(formData.dateOfBirth).toLocaleDateString()
                       : session?.user?.dateOfBirth 
@@ -244,18 +244,18 @@ export default function ProfilePage() {
                         : 'Не указана'}
                   </p>
                 </div>
-                <div className="space-y-1 p-3 bg-blue-100 rounded-lg border border-blue-200">
-                  <Label className="text-blue-600 font-medium">Роль</Label>
-                  <p className="text-blue-800 font-medium capitalize">
+                <div className="space-y-1 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                  <Label className="text-purple-600 font-medium">Роль</Label>
+                  <p className="text-purple-800 font-medium capitalize">
                     {session?.user?.role === 'DOCTOR' ? 'Врач' : 'Пациент'}
                   </p>
                 </div>
               </div>
 
               {(formData.bio || session?.user?.bio) && (
-                <div className="space-y-1 p-3 bg-blue-100 rounded-lg border border-blue-200">
-                  <Label className="text-blue-600 font-medium">О себе</Label>
-                  <p className="text-blue-800 whitespace-pre-line font-medium">
+                <div className="space-y-1 p-3 bg-purple-100 rounded-lg border border-purple-200">
+                  <Label className="text-purple-600 font-medium">О себе</Label>
+                  <p className="text-purple-800 whitespace-pre-line font-medium">
                     {formData.bio || session.user.bio}
                   </p>
                 </div>
